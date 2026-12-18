@@ -1,9 +1,49 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Greeting from '../components/Greeting';
-const pageTitle = "Home Page";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
-<BaseLayout pageTitle={pageTitle}>
-  <h2>My awesome blog subtitle</h2>
-  <Greeting client:load messages={["Hej", "Hallo", "Hola", "Habari"]} />
+
+<BaseLayout title="Blog · IntiWatt" description="Publicaciones técnicas, económicas y críticas sobre energía solar fotovoltaica en Argentina.">
+  <section class="hero-home">
+    <div class="container">
+      <p class="eyebrow">Blog técnico de IntiWatt</p>
+      <h1>Ingeniería y economía de la energía solar.</h1>
+      <p class="lead">
+        Publicaciones técnicas, análisis económicos y contenido crítico sobre
+        sistemas fotovoltaicos residenciales e industriales en Argentina.
+      </p>
+      <a href="/blog" class="btn btn-primary">Ver artículos</a>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero-home {
+    padding: 5rem 0 4rem;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(245, 158, 11, 0.18), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
+    color: var(--white);
+  }
+  .hero-home h1 {
+    color: var(--white);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+    max-width: 760px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 0.9rem;
+  }
+  .lead {
+    font-size: 1.12rem;
+    color: #d9e2ef;
+    max-width: 620px;
+    margin-bottom: 1.8rem;
+  }
+</style>
