@@ -1,17 +1,104 @@
 ---
-import Social from "./Social.astro";
 ---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="https://i.imgur.com/2QWhNQp.png" alt="IntiWatt" class="footer-logo" />
+        <p class="footer-tagline">
+          Sistemas solares con inyección cero, llave en mano y envío incluido.
+        </p>
+        <p class="footer-coverage">
+          Cobertura en Santiago del Estero, Tucumán y Córdoba.
+        </p>
+      </div>
+      <div class="footer-nav">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/blog">Artículos</a></li>
+          <li><a href="/tags">Categorías</a></li>
+          <li><a href="/about">Sobre IntiWatt</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Contacto</h4>
+        <ul>
+          <li>
+            WhatsApp: <a href="https://wa.me/549351158670464" target="_blank" rel="noopener">+54 9 351 158 670 464</a>
+          </li>
+          <li>
+            Email: <a href="mailto:info@intiwatt.com">info@intiwatt.com</a>
+          </li>
+          <li>Atención: Lunes a viernes 9–18 h</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 IntiWatt. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
 
 <style>
-  footer {
-    display: flex;
-    gap: 1rem;
-    margin-top: 2rem;
+  .footer {
+    background: var(--navy);
+    color: var(--white);
+    padding: 3rem 0 1.5rem;
+    margin-top: 4rem;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .footer-logo {
+    height: 48px;
+    margin-bottom: 1rem;
+  }
+  .footer-tagline {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+  }
+  .footer-coverage {
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+  .footer-nav h4,
+  .footer-contact h4 {
+    color: var(--orange);
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .footer-nav ul,
+  .footer-contact ul {
+    list-style: none;
+  }
+  .footer-nav li,
+  .footer-contact li {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+  }
+  .footer-nav a:hover,
+  .footer-contact a:hover {
+    color: var(--orange);
+  }
+  .footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+  @media (max-width: 800px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
   }
 </style>
-
-<footer>
-  <Social platform="twitter" username="astrodotbuild" />
-  <Social platform="github" username="withastro" />
-  <Social platform="youtube" username="astrodotbuild" />
-</footer>
