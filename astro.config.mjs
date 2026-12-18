@@ -5,6 +5,6 @@ import preact from "@astrojs/preact";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "'https://blog.intiwatt.com'",
+  site: "https://blog.intiwatt.com",
   integrations: [preact()],
 });
