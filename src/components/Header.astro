@@ -1,22 +1,87 @@
 ---
-import Menu from "./Menu.astro";
-import Navigation from "./Navigation.astro";
-import ThemeIcon from "./ThemeIcon.astro";
 ---
-
-<header>
-  <nav>
-    <div>
-      <ThemeIcon />
-      <Menu />
+<header class="nav">
+  <div class="nav-inner container">
+    <a href="/" class="logo">
+      <img src="https://i.imgur.com/2QWhNQp.png" alt="IntiWatt" class="logo-img" />
+      <span class="logo-suffix">Blog</span>
+    </a>
+    <nav class="nav-links">
+      <a href="/">Inicio</a>
+      <a href="/blog">Artículos</a>
+      <a href="/tags">Categorías</a>
+      <a href="/about">Sobre IntiWatt</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://wa.me/549351158670464" class="btn btn-dark" target="_blank" rel="noopener">
+        WhatsApp
+      </a>
     </div>
-    <Navigation />
-  </nav>
+  </div>
 </header>
 
 <style>
-  div {
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    height: 76px;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+  }
+  .logo-suffix {
+    background: linear-gradient(135deg, var(--orange), #fbbf24);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    padding: 0.28rem 0.55rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+  .nav-links a:hover {
+    color: var(--orange-dark);
+  }
+  .nav-cta .btn {
+    padding: 0.6rem 1.15rem;
+    font-size: 0.9rem;
+  }
+  @media (max-width: 1000px) {
+    .nav-links {
+      display: none;
+    }
+  }
+  @media (max-width: 600px) {
+    .logo-img {
+      height: 36px;
+    }
+    .nav-cta .btn {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.82rem;
+    }
   }
 </style>
