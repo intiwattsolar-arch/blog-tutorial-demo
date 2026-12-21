@@ -24,15 +24,127 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { posts } = Astro.props;
+
+// Formatear slug: "facturas-elevadas" → "Facturas Elevadas"
+const formatTag = (slug: string) =>
+  slug
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+
+const pageTitle = `${formatTag(tag)} · IntiWatt`;
+const pageDescription = `Artículos sobre ${formatTag(tag).toLowerCase()} en el blog técnico de IntiWatt.`;
 ---
 
-<BaseLayout pageTitle={tag}>
-  <p>Posts tagged with {tag}</p>
-  <ul>
-    {
-      posts.map((post: any) => (
-        <BlogPost url={post.url} title={post.frontmatter.title} />
-      ))
-    }
-  </ul>
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <section class="tag-hero">
+    <div class="container">
+      <p class="eyebrow">Categoría</p>
+      <h1>{formatTag(tag)}</h1>
+      <p class="lead">
+        {posts.length === 1
+          ? "1 artículo publicado"
+          : `${posts.length} artículos publicados`}
+      </p>
+    </div>
+  </section>
+
+  <section class="tag-list">
+    <div class="container">
+      {posts.length === 0 ? (
+        <p class="empty">Aún no hay artículos en esta categoría.</p>
+      ) : (
+        <ul class="post-list">
+          {posts
+            .sort(
+              (a: any, b: any) =>
+                new Date(b.frontmatter.pubDate).getTime() -
+                new Date(a.frontmatter.pubDate).getTime()
+            )
+            .map((post: any) => (
+              <li>
+                <BlogPost url={post.url} title={post.frontmatter.title} />
+                {post.frontmatter.description && (
+                  <p class="post-desc">{post.frontmatter.description}</p>
+                )}
+                {post.frontmatter.pubDate && (
+                  <time class="post-date">{post.frontmatter.pubDate}</time>
+                )}
+              </li>
+            ))}
+        </ul>
+      )}
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .tag-hero {
+    padding: 4rem 0 2.5rem;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(245, 158, 11, 0.18), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
+    color: var(--white);
+  }
+  .tag-hero h1 {
+    color: var(--white);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    margin-bottom: 1rem;
+    text-transform: capitalize;
+  }
+  .tag-hero .lead {
+    font-size: 1.1rem;
+    color: #d9e2ef;
+  }
+  .tag-list {
+    padding: 3rem 0 4rem;
+  }
+  .post-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .post-list li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .post-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(11, 37, 69, 0.12);
+  }
+  .post-list li a {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+  .post-list li a:hover {
+    color: var(--orange-dark);
+  }
+  .post-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0.5rem 0 0.3rem;
+  }
+  .post-date {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--orange-dark);
+    background: #fff7e6;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 3rem 0;
+  }
+</style>
