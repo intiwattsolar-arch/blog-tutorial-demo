@@ -1,0 +1,30 @@
+backend:
+  name: github
+  repo: intiwattsolar-arch/blog-tutorial-demo
+  branch: complete
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "posts"
+    label: "Artículos del blog"
+    folder: "src/pages/posts"
+    create: true
+    extension: "md"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { name: "layout", label: "Layout", widget: "hidden", default: "../../layouts/MarkdownPostLayout.astro" }
+      - { name: "title", label: "Título del artículo", widget: "string" }
+      - { name: "pubDate", label: "Fecha de publicación", widget: "date", date_format: "YYYY-MM-DD" }
+      - { name: "description", label: "Descripción (resumen para el listado)", widget: "text" }
+      - { name: "author", label: "Autor", widget: "string", default: "César" }
+      - name: "image"
+        label: "Imagen destacada"
+        widget: "object"
+        required: false
+        fields:
+          - { name: "url", label: "Imagen", widget: "image" }
+          - { name: "alt", label: "Texto alternativo", widget: "string", required: false }
+      - { name: "tags", label: "Categorías", widget: "list", default: ["residencial"] }
+      - { name: "body", label: "Contenido del artículo", widget: "markdown" }
