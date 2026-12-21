@@ -2,7 +2,7 @@
 layout: ../../layouts/MarkdownPostLayout.astro
 title: Prueba de publicación desde el panel
 description: "primera publicacion "
-author: César
+author: César Rodríguez Juárez
 image:
   url: /images/uploads/pyme-promo.jpeg
 tags:
