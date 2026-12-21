@@ -1,77 +1,193 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const pageTitle = "About Me";
-
-const identity = {
-  firstName: "Sarah",
-  country: "Canada",
-  occupation: "Technical Writer",
-  hobbies: ["photography", "birdwatching", "baseball"],
-};
-
-const skills = ["HTML", "CSS", "JavaScript", "React", "Astro", "Writing Docs"];
-
-const happy = true;
-const finished = true;
-const goal = 3;
-
-const skillColor = "crimson";
-const fontWeight = "bold";
-const textCase = "uppercase";
+const pageTitle = "Sobre IntiWatt · Ingeniería Energética";
+const pageDescription = "Ingeniería y economía de la energía solar fotovoltaica en Argentina. Formación IES-UPM. Cobertura en Santiago del Estero, Tucumán y Córdoba.";
 ---
 
-<style define:vars={{ skillColor, fontWeight, textCase }}>
-  h1 {
-    color: purple;
-    font-size: 4rem;
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <section class="about-hero">
+    <div class="container">
+      <p class="eyebrow">Sobre IntiWatt</p>
+      <h1>Ingeniería para tomar mejores decisiones energéticas.</h1>
+      <p class="lead">
+        Diseñamos soluciones energéticas a partir de cómo realmente consume y opera cada cliente.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-block">
+          <h2>Formación especializada</h2>
+          <p>
+            IntiWatt nace de la experiencia técnica y la formación especializada en energía solar, con una mirada puesta en algo muy concreto: que cada proyecto tenga sentido en la realidad.
+          </p>
+          <p>
+            Nuestra base técnica se complementa con formación especializada en sistemas solares fotovoltaicos realizada en el <strong>Instituto de Energía Solar de la Universidad Politécnica de Madrid (IES-UPM)</strong>, y experiencia en proyectos fotovoltaicos en España y Argentina.
+          </p>
+        </div>
+
+        <div class="about-block">
+          <h2>Metodología</h2>
+          <p>No empezamos por los paneles. Empezamos por entender tu consumo.</p>
+          <ol class="method-list">
+            <li><strong>Entendemos el consumo.</strong> Analizamos tu factura y tus hábitos reales.</li>
+            <li><strong>Analizamos el sitio.</strong> Cubierta, orientación, sombras y punto de conexión.</li>
+            <li><strong>Dimensionamos.</strong> El sistema justo para tu caso, no el más grande.</li>
+            <li><strong>Evaluamos la inversión.</strong> TIR, payback y flujo de ahorro real.</li>
+          </ol>
+        </div>
+
+        <div class="about-block">
+          <h2>Energyear Argentina 2026</h2>
+          <p>
+            El 16 de septiembre de 2026, nuestro fundador y director técnico, <strong>César Rodríguez Juárez</strong>, participó como speaker en Energyear Argentina 2026, en Buenos Aires.
+          </p>
+          <p>
+            Una conversación sobre autoconsumo, industria y renovables, centrada en cómo hacer más previsible el costo energético para las empresas.
+          </p>
+        </div>
+
+        <div class="about-block highlight">
+          <h2>Cobertura</h2>
+          <p>Atención técnica y envío a obra incluido en:</p>
+          <ul class="coverage-list">
+            <li>Santiago del Estero</li>
+            <li>Tucumán</li>
+            <li>Córdoba</li>
+          </ul>
+          <p class="muted">Localidades fuera de estos radios: evaluamos caso por caso la viabilidad logística y técnica.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-contact">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p>Estudio técnico sin costo y sin obligación de compra. Respuesta en 24–48 h.</p>
+      <div class="contact-row">
+        <a href="https://wa.me/549351158670464" class="btn btn-primary" target="_blank" rel="noopener">WhatsApp: +54 9 351 158 670 464</a>
+        <a href="mailto:info@intiwatt.com" class="btn btn-dark">info@intiwatt.com</a>
+      </div>
+      <p class="muted">Atención: lunes a viernes, 9 a 18 h.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding: 5rem 0 4rem;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(245, 158, 11, 0.18), transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
+    color: var(--white);
   }
-  .skill {
-    color: var(--skillColor);
-    font-weight: var(--fontWeight);
-    text-transform: var(--textCase);
+  .about-hero h1 {
+    color: var(--white);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.15;
+    margin-bottom: 1.1rem;
+    max-width: 760px;
+  }
+  .about-hero .lead {
+    font-size: 1.12rem;
+    color: #d9e2ef;
+    max-width: 620px;
+  }
+  .about-section {
+    padding: 4rem 0;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .about-block h2 {
+    color: var(--navy);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--orange);
+    display: inline-block;
+  }
+  .about-block p {
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .method-list {
+    list-style: none;
+    padding: 0;
+    counter-reset: step;
+  }
+  .method-list li {
+    counter-increment: step;
+    padding: 0.8rem 0 0.8rem 3rem;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .method-list li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.7rem;
+    width: 2rem;
+    height: 2rem;
+    background: var(--orange);
+    color: #1a1a1a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+  .highlight {
+    background: var(--bg-soft);
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    border-left: 4px solid var(--orange);
+  }
+  .coverage-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .coverage-list li {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .about-contact {
+    padding: 4rem 0 5rem;
+    background: var(--bg-soft);
+    text-align: center;
+  }
+  .about-contact h2 {
+    margin-bottom: 0.7rem;
+  }
+  .contact-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  @media (max-width: 800px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
-
-<BaseLayout pageTitle={pageTitle}>
-  <h2>... and my new Astro site!</h2>
-
-  <p>
-    I am working through Astro's introductory tutorial. This is the second page
-    on my website, and it's the first one I built myself!
-  </p>
-
-  <p>
-    This site will update as I complete more of the tutorial, so keep checking
-    back and see how my journey is going!
-  </p>
-  <p>Here are a few facts about me:</p>
-  <ul>
-    <li>My name is {identity.firstName}.</li>
-    <li>
-      I live in {identity.country} and I work as a {identity.occupation}.
-    </li>
-    {
-      identity.hobbies.length >= 2 && (
-        <li>
-          Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}
-        </li>
-      )
-    }
-  </ul>
-  <p>My skills are:</p>
-  <ul>
-    {skills.map((skill) => <li class="skill">{skill}</li>)}
-  </ul>
-  {happy && <p>I am happy to be learning Astro!</p>}
-
-  {finished && <p>I finished this tutorial!</p>}
-
-  {
-    goal === 3 ? (
-      <p>My goal is to finish in 3 days.</p>
-    ) : (
-      <p>My goal is not 3 days.</p>
-    )
-  }
-</BaseLayout>
