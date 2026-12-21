@@ -1,150 +1,177 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
-import BlogPost from "../../components/BlogPost.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
-export async function getStaticPaths() {
-  const allPosts = Object.values(
-    import.meta.glob("../posts/*.md", { eager: true })
-  );
+const pageTitle = "Categorías · IntiWatt · Eficiencia Energética";
+const pageDescription = "Seis ejes temáticos del blog técnico de IntiWatt: facturas, continuidad, zonas sin red, bombeo, auditoría y comparativa de presupuestos.";
 
-  const uniqueTags = [
-    ...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat()),
-  ];
+// Las 6 categorías predefinidas del blog IntiWatt
+const categorias = [
+  {
+    slug: "facturas-elevadas",
+    numero: "01",
+    titulo: "Facturas eléctricas elevadas",
+    descripcion: "Radiografía de factura, evolución tarifaria INDEC/REM BCRA y proyecciones 2024–2027.",
+  },
+  {
+    slug: "continuidad-de-servicio",
+    numero: "02",
+    titulo: "Cortes e inestabilidad de red",
+    descripcion: "Sistemas de respaldo, híbridos, baterías y protección operativa ante paradas.",
+  },
+  {
+    slug: "zonas-sin-red",
+    numero: "03",
+    titulo: "Viviendas y zonas sin red",
+    descripcion: "Electrificación rural, off-grid, autonomía y reemplazo de generadores.",
+  },
+  {
+    slug: "bombeo-de-agua",
+    numero: "04",
+    titulo: "Alto coste en bombeo de agua",
+    descripcion: "Optimización de riego y extracción según caudal y profundidad de pozo.",
+  },
+  {
+    slug: "auditoria-de-instalaciones",
+    numero: "05",
+    titulo: "Paneles con rendimiento insuficiente",
+    descripcion: "Auditoría técnica, corrección de desvíos y puesta a punto de instalaciones existentes.",
+  },
+  {
+    slug: "comparativa-de-presupuestos",
+    numero: "06",
+    titulo: "Evaluación de múltiples presupuestos",
+    descripcion: "Comparación objetiva de propuestas técnicas, elementos de seguridad y efectividad real.",
+  },
+];
 
-  return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post: any) =>
-      post.frontmatter.tags.includes(tag)
-    );
-    return {
-      params: { tag },
-      props: { posts: filteredPosts },
-    };
-  });
-}
-
-const { tag } = Astro.params;
-const { posts } = Astro.props;
-
-// Formatear slug: "facturas-elevadas" → "Facturas Elevadas"
-const formatTag = (slug: string) =>
-  slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-
-const pageTitle = `${formatTag(tag)} · IntiWatt`;
-const pageDescription = `Artículos sobre ${formatTag(tag).toLowerCase()} en el blog técnico de IntiWatt.`;
+// Tags reales que existen hoy en los posts
+const allPosts = Object.values(
+  import.meta.glob("./posts/*.md", { eager: true })
+);
+const tagsReales = [
+  ...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat()),
+];
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
-  <section class="tag-hero">
+  <section class="tags-hero">
     <div class="container">
-      <p class="eyebrow">Categoría</p>
-      <h1>{formatTag(tag)}</h1>
+      <p class="eyebrow">Ejes temáticos</p>
+      <h1>Categorías</h1>
       <p class="lead">
-        {posts.length === 1
-          ? "1 artículo publicado"
-          : `${posts.length} artículos publicados`}
+        Seis problemas energéticos reales. Cada artículo del blog aborda uno de estos ejes, con datos, ingeniería y economía aplicada.
       </p>
     </div>
   </section>
 
-  <section class="tag-list">
+  <section class="tags-grid-section">
     <div class="container">
-      {posts.length === 0 ? (
-        <p class="empty">Aún no hay artículos en esta categoría.</p>
-      ) : (
-        <ul class="post-list">
-          {posts
-            .sort(
-              (a: any, b: any) =>
-                new Date(b.frontmatter.pubDate).getTime() -
-                new Date(a.frontmatter.pubDate).getTime()
-            )
-            .map((post: any) => (
-              <li>
-                <BlogPost url={post.url} title={post.frontmatter.title} />
-                {post.frontmatter.description && (
-                  <p class="post-desc">{post.frontmatter.description}</p>
-                )}
-                {post.frontmatter.pubDate && (
-                  <time class="post-date">{post.frontmatter.pubDate}</time>
-                )}
-              </li>
-            ))}
-        </ul>
-      )}
+      <div class="tags-grid">
+        {categorias.map((cat) => {
+          const existe = tagsReales.includes(cat.slug);
+          return (
+            <a href={`/tags/${cat.slug}/`} class={`tag-card ${existe ? "activa" : "proximamente"}`}>
+              <span class="tag-numero">{cat.numero}</span>
+              <h3>{cat.titulo}</h3>
+              <p>{cat.descripcion}</p>
+              <span class="tag-status">{existe ? "Ver artículos →" : "Próximamente"}</span>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tag-hero {
-    padding: 4rem 0 2.5rem;
+  .tags-hero {
+    padding: 5rem 0 4rem;
     background:
       radial-gradient(1200px 500px at 80% -10%, rgba(245, 158, 11, 0.18), transparent 60%),
       linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
     color: var(--white);
   }
-  .tag-hero h1 {
+  .tags-hero h1 {
     color: var(--white);
     font-size: clamp(1.9rem, 4vw, 3rem);
     margin-bottom: 1rem;
-    text-transform: capitalize;
   }
-  .tag-hero .lead {
-    font-size: 1.1rem;
+  .tags-hero .lead {
+    font-size: 1.12rem;
     color: #d9e2ef;
+    max-width: 720px;
   }
-  .tag-list {
-    padding: 3rem 0 4rem;
+  .tags-grid-section {
+    padding: 4rem 0 5rem;
   }
-  .post-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
+  .tags-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
     gap: 1.5rem;
   }
-  .post-list li {
+  .tag-card {
+    display: flex;
+    flex-direction: column;
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 1.5rem;
+    padding: 1.8rem;
     box-shadow: var(--shadow);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .post-list li:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(11, 37, 69, 0.12);
-  }
-  .post-list li a {
-    color: var(--navy);
-    font-weight: 700;
-    font-size: 1.2rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     text-decoration: none;
+    color: var(--ink);
+    position: relative;
   }
-  .post-list li a:hover {
-    color: var(--orange-dark);
+  .tag-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(11, 37, 69, 0.12);
   }
-  .post-desc {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin: 0.5rem 0 0.3rem;
+  .tag-card.activa:hover {
+    border-color: var(--orange);
   }
-  .post-date {
-    display: inline-block;
+  .tag-card.proximamente {
+    opacity: 0.65;
+    background: var(--bg-soft);
+  }
+  .tag-numero {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.4rem;
     font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--orange-dark);
-    background: #fff7e6;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
+    font-weight: 800;
+    color: var(--orange);
     letter-spacing: 0.04em;
   }
-  .empty {
-    text-align: center;
+  .tag-card h3 {
+    color: var(--navy);
+    font-size: 1.25rem;
+    margin-bottom: 0.7rem;
+    padding-right: 3rem;
+  }
+  .tag-card p {
     color: var(--muted);
-    padding: 3rem 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 1.2rem;
+    flex: 1;
+  }
+  .tag-status {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--orange-dark);
+    padding: 0.35rem 0.9rem;
+    background: #fff7e6;
+    border-radius: 999px;
+  }
+  .tag-card.proximamente .tag-status {
+    color: var(--muted);
+    background: var(--line);
+  }
+  @media (max-width: 700px) {
+    .tags-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
