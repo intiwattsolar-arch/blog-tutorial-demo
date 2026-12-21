@@ -1,7 +1,6 @@
 backend:
-  name: github
-  repo: intiwattsolar-arch/blog-tutorial-demo
-  branch: complete
+  turbo-github
+  turbo_site_id: bf77791a-f941-4d81-b242-baf17131cf81
 
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
