@@ -5,7 +5,7 @@ interface Props {
   title: string;
   pubDate: string;
   description: string;
-  author: string;
+  author?: string;
   image?: {
     url: string;
     alt: string;
@@ -13,21 +13,30 @@ interface Props {
   tags?: string[];
 }
 
-const { title, pubDate, description, author, image, tags = [] } = Astro.props;
+const { title, pubDate, description, author = "César Rodríguez Juárez", image, tags = [] } = Astro.props;
+
+const fmt = (d: any) => {
+  const date = d instanceof Date ? d : new Date(d);
+  if (isNaN(date.getTime())) return String(d);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+};
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={`${title} · IntiWatt`} description={description}>
   <article class="post">
     <div class="container">
       <header class="post-header">
         <h1>{title}</h1>
         <div class="post-meta">
-          <time datetime={pubDate}>{pubDate}</time>
-          <span class="post-author">Written by: {author}</span>
+          <time class="post-date-badge" datetime={pubDate}>{fmt(pubDate)}</time>
+          <span class="post-author">Por {author}</span>
         </div>
-        {image && (
+        {image && image.url && (
           <div class="post-image">
-            <img src={image.url} alt={image.alt} />
+            <img src={image.url} alt={image.alt || title} />
           </div>
         )}
         {tags.length > 0 && (
@@ -46,35 +55,41 @@ const { title, pubDate, description, author, image, tags = [] } = Astro.props;
 </BaseLayout>
 
 <style>
-  .post {
-    padding: 3rem 0;
-  }
-  .post-header {
-    max-width: 760px;
-    margin: 0 auto 2.6rem;
-  }
+  .post { padding: 3rem 0; }
+  .post-header { max-width: 760px; margin: 0 auto 2.6rem; }
   .post-header h1 {
     font-size: clamp(1.9rem, 4vw, 3rem);
     margin-bottom: 1rem;
     color: var(--navy);
+    line-height: 1.2;
   }
   .post-meta {
     display: flex;
     gap: 1rem;
+    align-items: center;
     font-size: 0.9rem;
     color: var(--muted);
     margin-bottom: 1.5rem;
+    flex-wrap: wrap;
   }
+  .post-date-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--orange-dark);
+    background: #fff7e6;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .post-author { font-weight: 600; color: var(--navy); }
   .post-image {
     margin: 2rem 0;
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
   }
-  .post-image img {
-    width: 100%;
-    height: auto;
-  }
+  .post-image img { width: 100%; height: auto; display: block; }
   .post-tags {
     display: flex;
     gap: 0.5rem;
@@ -89,6 +104,7 @@ const { title, pubDate, description, author, image, tags = [] } = Astro.props;
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--navy);
+    text-decoration: none;
     transition: all 0.15s ease;
   }
   .tag:hover {
@@ -112,17 +128,13 @@ const { title, pubDate, description, author, image, tags = [] } = Astro.props;
     margin-bottom: 0.8rem;
     color: var(--navy-2);
   }
-  .post-content p {
-    margin-bottom: 1.2rem;
-  }
+  .post-content p { margin-bottom: 1.2rem; }
   .post-content ul,
   .post-content ol {
     margin-bottom: 1.2rem;
     padding-left: 1.5rem;
   }
-  .post-content li {
-    margin-bottom: 0.5rem;
-  }
+  .post-content li { margin-bottom: 0.5rem; }
   .post-content code {
     background: var(--bg-soft);
     padding: 0.2rem 0.4rem;
@@ -137,15 +149,18 @@ const { title, pubDate, description, author, image, tags = [] } = Astro.props;
     overflow-x: auto;
     margin-bottom: 1.5rem;
   }
-  .post-content pre code {
-    background: none;
-    padding: 0;
-  }
+  .post-content pre code { background: none; padding: 0; }
   .post-content blockquote {
     border-left: 4px solid var(--orange);
     padding-left: 1.2rem;
     margin: 1.5rem 0;
     font-style: italic;
     color: var(--muted);
+  }
+  .post-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    margin: 1.5rem 0;
   }
 </style>
