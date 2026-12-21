@@ -1,41 +1,63 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-const allPosts = Object.values(
-  import.meta.glob("../posts/*.md", { eager: true })
-);
-const tags = [
-  ...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat()),
+
+const pageTitle = "Categorías · IntiWatt · Eficiencia Energética";
+const pageDescription = "Seis ejes temáticos del blog técnico de IntiWatt: facturas, continuidad, zonas sin red, bombeo, auditoría y comparativa de presupuestos.";
+
+const categorias = [
+  { slug: "facturas-elevadas", numero: "01", titulo: "Facturas eléctricas elevadas", descripcion: "Radiografía de factura, evolución tarifaria INDEC/REM BCRA y proyecciones 2024–2027." },
+  { slug: "continuidad-de-servicio", numero: "02", titulo: "Cortes e inestabilidad de red", descripcion: "Sistemas de respaldo, híbridos, baterías y protección operativa ante paradas." },
+  { slug: "zonas-sin-red", numero: "03", titulo: "Viviendas y zonas sin red", descripcion: "Electrificación rural, off-grid, autonomía y reemplazo de generadores." },
+  { slug: "bombeo-de-agua", numero: "04", titulo: "Alto coste en bombeo de agua", descripcion: "Optimización de riego y extracción según caudal y profundidad de pozo." },
+  { slug: "auditoria-de-instalaciones", numero: "05", titulo: "Paneles con rendimiento insuficiente", descripcion: "Auditoría técnica, corrección de desvíos y puesta a punto de instalaciones existentes." },
+  { slug: "comparativa-de-presupuestos", numero: "06", titulo: "Evaluación de múltiples presupuestos", descripcion: "Comparación objetiva de propuestas técnicas, elementos de seguridad y efectividad real." },
 ];
-const pageTitle = "Tag Index";
+
+const allPosts = Object.values(import.meta.glob("../posts/*.md", { eager: true }));
+const tagsReales = [...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat())];
 ---
 
-<BaseLayout pageTitle={pageTitle}>
-  <div class="tags">
-    {
-      tags.map((tag) => (
-        <p class="tag">
-          <a href={`/tags/${tag}`}>{tag}</a>
-        </p>
-      ))
-    }
-  </div>
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <section class="tags-hero">
+    <div class="container">
+      <p class="eyebrow">Ejes temáticos</p>
+      <h1>Categorías</h1>
+      <p class="lead">Seis problemas energéticos reales. Cada artículo aborda uno de estos ejes, con datos, ingeniería y economía aplicada.</p>
+    </div>
+  </section>
+  <section class="tags-grid-section">
+    <div class="container">
+      <div class="tags-grid">
+        {categorias.map((cat) => {
+          const existe = tagsReales.includes(cat.slug);
+          return (
+            <a href={`/tags/${cat.slug}/`} class={`tag-card ${existe ? "activa" : "proximamente"}`}>
+              <span class="tag-numero">{cat.numero}</span>
+              <h3>{cat.titulo}</h3>
+              <p>{cat.descripcion}</p>
+              <span class="tag-status">{existe ? "Ver artículos →" : "Próximamente"}</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
 <style>
-  a {
-    color: #00539f;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    margin: 0.25em;
-    border: dotted 1px #a1a1a1;
-    border-radius: 0.5em;
-    padding: 0.5em 1em;
-    font-size: 1.15em;
-    background-color: #f8fcfd;
-  }
+  .tags-hero { padding: 5rem 0 4rem; background: radial-gradient(1200px 500px at 80% -10%, rgba(245,158,11,0.18), transparent 60%), linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%); color: var(--white); }
+  .tags-hero h1 { color: var(--white); font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem; }
+  .tags-hero .lead { font-size: 1.12rem; color: #d9e2ef; max-width: 720px; }
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--orange); margin-bottom: 0.9rem; }
+  .tags-grid-section { padding: 4rem 0 5rem; }
+  .tags-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .tag-card { display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; box-shadow: var(--shadow); transition: transform 0.15s ease, box-shadow 0.15s ease; text-decoration: none; color: var(--ink); position: relative; }
+  .tag-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(11,37,69,0.12); }
+  .tag-card.proximamente { opacity: 0.65; background: var(--bg-soft); }
+  .tag-numero { position: absolute; top: 1.2rem; right: 1.4rem; font-size: 0.78rem; font-weight: 800; color: var(--orange); }
+  .tag-card h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: 0.7rem; padding-right: 3rem; }
+  .tag-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.55; margin-bottom: 1.2rem; flex: 1; }
+  .tag-status { align-self: flex-start; font-size: 0.82rem; font-weight: 700; color: var(--orange-dark); padding: 0.35rem 0.9rem; background: #fff7e6; border-radius: 999px; }
+  .tag-card.proximamente .tag-status { color: var(--muted); background: var(--line); }
+  @media (max-width: 700px) { .tags-grid { grid-template-columns: 1fr; } }
 </style>
