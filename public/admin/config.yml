@@ -1,6 +1,6 @@
 backend:
   name: turbo-github
-  turbo_site_id: bf77795a-f9f4-4d01-b242-baf57533cf83
+  turbo_site_id: bf7795a-f9f4-4d81-b242-baf57533cf83
 
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
@@ -25,5 +25,18 @@ collections:
         fields:
           - { name: "url", label: "Imagen", widget: "image" }
           - { name: "alt", label: "Texto alternativo", widget: "string", required: false }
-      - { name: "tags", label: "Categorías", widget: "list", default: ["residencial"] }
+      - name: "tags"
+        label: "Categorías"
+        widget: "select"
+        multiple: true
+        options:
+          - { label: "Facturas eléctricas elevadas", value: "facturas-elevadas" }
+          - { label: "Cortes e inestabilidad de red", value: "continuidad-de-servicio" }
+          - { label: "Viviendas y zonas sin red", value: "zonas-sin-red" }
+          - { label: "Alto coste en bombeo de agua", value: "bombeo-de-agua" }
+          - { label: "Paneles con rendimiento insuficiente", value: "auditoria-de-instalaciones" }
+          - { label: "Evaluación de múltiples presupuestos", value: "comparativa-de-presupuestos" }
+          - { label: "Residencial", value: "residencial" }
+          - { label: "Comercios e Industrias", value: "comercios-e-industrias" }
+        default: ["facturas-elevadas"]
       - { name: "body", label: "Contenido del artículo", widget: "markdown" }
