@@ -1,12 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BlogPost from "../components/BlogPost.astro";
 
 const allPosts = Object.values(
   import.meta.glob("./posts/*.md", { eager: true })
 ).sort((a: any, b: any) =>
   new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime()
 );
+
+const fmt = (d: any) => {
+  const date = d instanceof Date ? d : new Date(d);
+  if (isNaN(date.getTime())) return String(d);
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+};
 
 const pageTitle = "Artículos · IntiWatt · Eficiencia Energética";
 const pageDescription = "Publicaciones técnicas, económicas y críticas sobre energía solar fotovoltaica en Argentina.";
@@ -31,12 +39,12 @@ const pageDescription = "Publicaciones técnicas, económicas y críticas sobre 
         <ul class="post-list">
           {allPosts.map((post: any) => (
             <li>
-              <BlogPost url={post.url} title={post.frontmatter.title} />
+              <a href={post.url} class="post-title">{post.frontmatter.title}</a>
               {post.frontmatter.description && (
                 <p class="post-desc">{post.frontmatter.description}</p>
               )}
               {post.frontmatter.pubDate && (
-                <time class="post-date">{post.frontmatter.pubDate}</time>
+                <time class="post-date">{fmt(post.frontmatter.pubDate)}</time>
               )}
             </li>
           ))}
@@ -54,26 +62,11 @@ const pageDescription = "Publicaciones técnicas, económicas y críticas sobre 
       linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
     color: var(--white);
   }
-  .blog-hero h1 {
-    color: var(--white);
-    font-size: clamp(1.9rem, 4vw, 3rem);
-    margin-bottom: 1rem;
-  }
-  .blog-hero .lead {
-    font-size: 1.1rem;
-    color: #d9e2ef;
-    max-width: 620px;
-  }
-  .blog-list {
-    padding: 3rem 0 4rem;
-  }
-  .post-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+  .blog-hero h1 { color: var(--white); font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem; }
+  .blog-hero .lead { font-size: 1.1rem; color: #d9e2ef; max-width: 620px; }
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--orange); margin-bottom: 0.9rem; }
+  .blog-list { padding: 3rem 0 4rem; }
+  .post-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1.5rem; }
   .post-list li {
     background: var(--white);
     border: 1px solid var(--line);
@@ -82,37 +75,10 @@ const pageDescription = "Publicaciones técnicas, económicas y críticas sobre 
     box-shadow: var(--shadow);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
-  .post-list li:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(11, 37, 69, 0.12);
-  }
-  .post-list li a {
-    color: var(--navy);
-    font-weight: 700;
-    font-size: 1.2rem;
-    text-decoration: none;
-  }
-  .post-list li a:hover {
-    color: var(--orange-dark);
-  }
-  .post-desc {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin: 0.5rem 0 0.3rem;
-  }
-  .post-date {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--orange-dark);
-    background: #fff7e6;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
-  }
-  .empty {
-    text-align: center;
-    color: var(--muted);
-    padding: 3rem 0;
-  }
+  .post-list li:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11, 37, 69, 0.12); }
+  .post-title { color: var(--navy); font-weight: 700; font-size: 1.2rem; text-decoration: none; display: block; margin-bottom: 0.4rem; }
+  .post-title:hover { color: var(--orange-dark); }
+  .post-desc { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.6rem; }
+  .post-date { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--orange-dark); background: #fff7e6; padding: 0.25rem 0.6rem; border-radius: 999px; letter-spacing: 0.04em; }
+  .empty { text-align: center; color: var(--muted); padding: 3rem 0; }
 </style>
