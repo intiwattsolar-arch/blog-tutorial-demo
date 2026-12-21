@@ -9,3 +9,5 @@ tags:
   - residencial
 ---
 Si estás leyendo esto, publicar desde el panel funciona.
+
+![](/images/uploads/pyme-promo.jpeg)
