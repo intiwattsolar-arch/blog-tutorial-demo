@@ -1,177 +1,63 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogPost from "../../components/BlogPost.astro";
 
-const pageTitle = "Categorías · IntiWatt · Eficiencia Energética";
-const pageDescription = "Seis ejes temáticos del blog técnico de IntiWatt: facturas, continuidad, zonas sin red, bombeo, auditoría y comparativa de presupuestos.";
+export async function getStaticPaths() {
+  const allPosts = Object.values(
+    import.meta.glob("../posts/*.md", { eager: true })
+  );
+  const uniqueTags = [
+    ...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat()),
+  ];
+  return uniqueTags.map((tag) => {
+    const filteredPosts = allPosts.filter((post: any) =>
+      post.frontmatter.tags.includes(tag)
+    );
+    return { params: { tag }, props: { posts: filteredPosts } };
+  });
+}
 
-// Las 6 categorías predefinidas del blog IntiWatt
-const categorias = [
-  {
-    slug: "facturas-elevadas",
-    numero: "01",
-    titulo: "Facturas eléctricas elevadas",
-    descripcion: "Radiografía de factura, evolución tarifaria INDEC/REM BCRA y proyecciones 2024–2027.",
-  },
-  {
-    slug: "continuidad-de-servicio",
-    numero: "02",
-    titulo: "Cortes e inestabilidad de red",
-    descripcion: "Sistemas de respaldo, híbridos, baterías y protección operativa ante paradas.",
-  },
-  {
-    slug: "zonas-sin-red",
-    numero: "03",
-    titulo: "Viviendas y zonas sin red",
-    descripcion: "Electrificación rural, off-grid, autonomía y reemplazo de generadores.",
-  },
-  {
-    slug: "bombeo-de-agua",
-    numero: "04",
-    titulo: "Alto coste en bombeo de agua",
-    descripcion: "Optimización de riego y extracción según caudal y profundidad de pozo.",
-  },
-  {
-    slug: "auditoria-de-instalaciones",
-    numero: "05",
-    titulo: "Paneles con rendimiento insuficiente",
-    descripcion: "Auditoría técnica, corrección de desvíos y puesta a punto de instalaciones existentes.",
-  },
-  {
-    slug: "comparativa-de-presupuestos",
-    numero: "06",
-    titulo: "Evaluación de múltiples presupuestos",
-    descripcion: "Comparación objetiva de propuestas técnicas, elementos de seguridad y efectividad real.",
-  },
-];
+const { tag } = Astro.params;
+const { posts } = Astro.props;
 
-// Tags reales que existen hoy en los posts
-const allPosts = Object.values(
-  import.meta.glob("./posts/*.md", { eager: true })
-);
-const tagsReales = [
-  ...new Set(allPosts.map((post: any) => post.frontmatter.tags).flat()),
-];
+const formatTag = (slug: string) =>
+  slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+
+const pageTitle = `${formatTag(tag)} · IntiWatt`;
+const pageDescription = `Artículos sobre ${formatTag(tag).toLowerCase()} en el blog técnico de IntiWatt.`;
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
-  <section class="tags-hero">
+  <section class="tag-hero">
     <div class="container">
-      <p class="eyebrow">Ejes temáticos</p>
-      <h1>Categorías</h1>
-      <p class="lead">
-        Seis problemas energéticos reales. Cada artículo del blog aborda uno de estos ejes, con datos, ingeniería y economía aplicada.
-      </p>
+      <p class="eyebrow">Categoría</p>
+      <h1>{formatTag(tag)}</h1>
+      <p class="lead">{posts.length} artículo{posts.length === 1 ? "" : "s"}</p>
     </div>
   </section>
-
-  <section class="tags-grid-section">
+  <section class="tag-list">
     <div class="container">
-      <div class="tags-grid">
-        {categorias.map((cat) => {
-          const existe = tagsReales.includes(cat.slug);
-          return (
-            <a href={`/tags/${cat.slug}/`} class={`tag-card ${existe ? "activa" : "proximamente"}`}>
-              <span class="tag-numero">{cat.numero}</span>
-              <h3>{cat.titulo}</h3>
-              <p>{cat.descripcion}</p>
-              <span class="tag-status">{existe ? "Ver artículos →" : "Próximamente"}</span>
-            </a>
-          );
-        })}
-      </div>
+      <ul class="post-list">
+        {posts.map((post: any) => (
+          <li>
+            <BlogPost url={post.url} title={post.frontmatter.title} />
+            {post.frontmatter.pubDate && <time class="post-date">{post.frontmatter.pubDate}</time>}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tags-hero {
-    padding: 5rem 0 4rem;
-    background:
-      radial-gradient(1200px 500px at 80% -10%, rgba(245, 158, 11, 0.18), transparent 60%),
-      linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%);
-    color: var(--white);
-  }
-  .tags-hero h1 {
-    color: var(--white);
-    font-size: clamp(1.9rem, 4vw, 3rem);
-    margin-bottom: 1rem;
-  }
-  .tags-hero .lead {
-    font-size: 1.12rem;
-    color: #d9e2ef;
-    max-width: 720px;
-  }
-  .tags-grid-section {
-    padding: 4rem 0 5rem;
-  }
-  .tags-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 1.5rem;
-  }
-  .tag-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.8rem;
-    box-shadow: var(--shadow);
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-    text-decoration: none;
-    color: var(--ink);
-    position: relative;
-  }
-  .tag-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 14px 32px rgba(11, 37, 69, 0.12);
-  }
-  .tag-card.activa:hover {
-    border-color: var(--orange);
-  }
-  .tag-card.proximamente {
-    opacity: 0.65;
-    background: var(--bg-soft);
-  }
-  .tag-numero {
-    position: absolute;
-    top: 1.2rem;
-    right: 1.4rem;
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: var(--orange);
-    letter-spacing: 0.04em;
-  }
-  .tag-card h3 {
-    color: var(--navy);
-    font-size: 1.25rem;
-    margin-bottom: 0.7rem;
-    padding-right: 3rem;
-  }
-  .tag-card p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.55;
-    margin-bottom: 1.2rem;
-    flex: 1;
-  }
-  .tag-status {
-    display: inline-block;
-    align-self: flex-start;
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--orange-dark);
-    padding: 0.35rem 0.9rem;
-    background: #fff7e6;
-    border-radius: 999px;
-  }
-  .tag-card.proximamente .tag-status {
-    color: var(--muted);
-    background: var(--line);
-  }
-  @media (max-width: 700px) {
-    .tags-grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  .tag-hero { padding: 4rem 0 2.5rem; background: linear-gradient(160deg, var(--navy) 0%, #0e2e56 100%); color: var(--white); }
+  .tag-hero h1 { color: var(--white); font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 1rem; text-transform: capitalize; }
+  .tag-hero .lead { color: #d9e2ef; }
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: var(--orange); margin-bottom: 0.9rem; }
+  .tag-list { padding: 3rem 0 4rem; }
+  .post-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1.5rem; }
+  .post-list li { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+  .post-list li a { color: var(--navy); font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+  .post-list li a:hover { color: var(--orange-dark); }
+  .post-date { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--orange-dark); background: #fff7e6; padding: 0.25rem 0.6rem; border-radius: 999px; margin-top: 0.5rem; }
 </style>
