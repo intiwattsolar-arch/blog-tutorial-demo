@@ -3,13 +3,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const allPosts = Object.values(
   import.meta.glob("./posts/*.md", { eager: true })
-).sort((a: any, b: any) =>
-  new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime()
 );
 
+// Ordenar por fecha descendente (más nuevo primero)
+const sortedPosts = allPosts.sort((a: any, b: any) => {
+  const dateA = a.frontmatter.pubDate ? new Date(a.frontmatter.pubDate).getTime() : 0;
+  const dateB = b.frontmatter.pubDate ? new Date(b.frontmatter.pubDate).getTime() : 0;
+  return dateB - dateA;
+});
+
 const fmt = (d: any) => {
+  if (!d) return null;
   const date = d instanceof Date ? d : new Date(d);
-  if (isNaN(date.getTime())) return String(d);
+  if (isNaN(date.getTime())) return null;
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
@@ -33,17 +39,17 @@ const pageDescription = "Publicaciones técnicas, económicas y críticas sobre 
 
   <section class="blog-list">
     <div class="container">
-      {allPosts.length === 0 ? (
+      {sortedPosts.length === 0 ? (
         <p class="empty">Aún no hay artículos publicados.</p>
       ) : (
         <ul class="post-list">
-          {allPosts.map((post: any) => (
+          {sortedPosts.map((post: any) => (
             <li>
               <a href={post.url} class="post-title">{post.frontmatter.title}</a>
               {post.frontmatter.description && (
                 <p class="post-desc">{post.frontmatter.description}</p>
               )}
-              {post.frontmatter.pubDate && (
+              {post.frontmatter.pubDate && fmt(post.frontmatter.pubDate) && (
                 <time class="post-date">{fmt(post.frontmatter.pubDate)}</time>
               )}
             </li>
