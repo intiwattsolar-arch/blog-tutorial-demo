@@ -28,9 +28,9 @@ Según la auditoría de la normativa provincial (específicamente el **Decreto 2
 
 Si tomamos como referencia conservadora que el gasto de febrero es similar, la erogación bimestral ronda los 10 millones de dólares. Para dimensionar esta cifra:
 
-- Representa casi **5 veces el presupuesto anual completo** del Ente Regulador de Energía Eléctrica (ENRESE).
-- Equivale a casi el **25% de todos los Recursos de Capital** (la partida destinada a inversión real) de la provincia para todo el año 2026.
-- No figura como una partida específica y transparente en la Ley de Presupuesto, lo que opaca su control legislativo.
+* Representa casi **5 veces el presupuesto anual completo** del Ente Regulador de Energía Eléctrica (ENRESE).
+* Equivale a casi el **25% de todos los Recursos de Capital** (la partida destinada a inversión real) de la provincia para todo el año 2026.
+* No figura como una partida específica y transparente en la Ley de Presupuesto, lo que opaca su control legislativo.
 
 ## 2. El concepto clave: costo de oportunidad
 
@@ -40,8 +40,8 @@ En economía, el "costo de oportunidad" es el valor de la mejor alternativa a la
 
 **Opción B (la reinversión solar):** con esos mismos 10 millones de dólares anuales, la provincia podría financiar:
 
-- **Generación distribuida:** la compra e instalación de sistemas solares para más de 2.500 hogares por año (sistemas de 3,5 kW), eliminando su factura de luz de forma permanente.
-- **Parques solares provinciales:** la construcción de entre 9 y 11 Megavatios (MWp) de energía solar conectada a la red. Una planta de este tamaño generaría entre 19 y 25 GWh de energía limpia al año, inyectándola justo en las horas de mayor demanda térmica, durante 25 o 30 años.
+* **Generación distribuida:** la compra e instalación de sistemas solares para más de 2.500 hogares por año (sistemas de 3,5 kW), eliminando su factura de luz de forma permanente.
+* **Parques solares provinciales:** la construcción de entre 9 y 11 Megavatios (MWp) de energía solar conectada a la red. Una planta de este tamaño generaría entre 19 y 25 GWh de energía limpia al año, inyectándola justo en las horas de mayor demanda térmica, durante 25 o 30 años.
 
 Mientras el subsidio tarifario es un gasto que se extingue el 28 de febrero, la inversión solar convierte ese gasto en un activo físico que trabaja para la provincia durante décadas.
 
@@ -65,6 +65,8 @@ Optimizar el gasto energético no implica desproteger a los hogares vulnerables 
 
 La energía solar fotovoltaica en una provincia con más de 1.900 kWh/m² de irradiación anual no es solo una alternativa ecológica; es una herramienta de eficiencia fiscal de primer orden. Cada peso invertido en un panel solar deja de ser un gasto corriente y se convierte en infraestructura productiva. Es momento de transitar del subsidio que se consume, a la inversión que perdura.
 
----
+- - -
 
 *Nota del autor: los cálculos presentados se basan en decretos provinciales públicos, leyes de presupuesto vigentes y valores de mercado de equipos fotovoltaicos en Argentina para el período 2025-2026. Las proyecciones de generación son estimaciones técnicas conservadoras y no constituyen una oferta comercial vinculante.*
+
+![ Cada verano, Santiago del Estero destina miles de millones a bonificar la factura eléctrica. Este análisis pone en números qué pasaría si ese dinero se invirtiera en infraestructura solar que genere energía durante 30 años.](/images/uploads/subsidios_vs._inversión_solar.png "Subsidios de verano en Santiago del Estero: el costo de oportunidad de no invertir en energía solar")
