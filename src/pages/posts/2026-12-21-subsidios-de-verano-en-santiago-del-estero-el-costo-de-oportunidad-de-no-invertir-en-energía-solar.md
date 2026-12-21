@@ -8,7 +8,8 @@ description: Cada verano, Santiago del Estero destina miles de millones a
   30 años.
 author: César Rodríguez Juárez
 image:
-  url: /images/uploads/subsidios_vs._inversión_solar.png
+  url: https://i.imgur.com/q5p3AgD.png
+  alt: Infografia
 tags:
   - facturas-elevadas
   - residencial
