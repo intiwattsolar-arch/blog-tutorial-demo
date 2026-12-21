@@ -5,10 +5,11 @@ description: "primera publicacion "
 author: César Rodríguez Juárez
 image:
   url: /images/uploads/pyme-promo.jpeg
+  alt: Probando todo
 tags:
-  - residencial
+  - facturas-elevadas
 ---
-![](/images/uploads/pyme-promo.jpeg)
+![hola](/images/uploads/pyme-promo.jpeg "como estas")
 
 # Inyección Cero y retorno sub-2,5 años: análisis técnico-económico de sistemas FV para PyMEs
 
