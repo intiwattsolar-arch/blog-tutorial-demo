@@ -1,5 +1,5 @@
 backend:
-  turbo-github
+  name: turbo-github
   turbo_site_id: bf77791a-f941-4d81-b242-baf17131cf81
 
 media_folder: "public/images/uploads"
