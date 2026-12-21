@@ -1,19 +1,17 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 
-interface Props {
-  title: string;
-  pubDate?: string;
-  description: string;
-  author?: string;
-  image?: {
-    url: string;
-    alt: string;
-  };
-  tags?: string[];
-}
+// Lectura defensiva: Astro puede entregar el frontmatter aplanado
+// (Astro.props.title) o anidado (Astro.props.frontmatter.title).
+// Cubrimos ambos casos.
+const fm = Astro.props.frontmatter ?? Astro.props;
 
-const { title, pubDate, description, author = "César Rodríguez Juárez", image, tags = [] } = Astro.props;
+const title = fm.title ?? "Artículo de IntiWatt";
+const pubDate = fm.pubDate;
+const description = fm.description ?? "";
+const author = fm.author ?? "César Rodríguez Juárez";
+const image = fm.image;
+const tags = fm.tags ?? [];
 
 const fmt = (d: any) => {
   if (!d) return null;
@@ -46,7 +44,7 @@ const formattedDate = fmt(pubDate);
         )}
         {tags.length > 0 && (
           <div class="post-tags">
-            {tags.map((tag) => (
+            {tags.map((tag: string) => (
               <a href={`/tags/${tag.toLowerCase()}`} class="tag">{tag}</a>
             ))}
           </div>
@@ -69,103 +67,34 @@ const formattedDate = fmt(pubDate);
     line-height: 1.2;
   }
   .post-meta {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
+    display: flex; gap: 1rem; align-items: center;
+    font-size: 0.9rem; color: var(--muted);
+    margin-bottom: 1.5rem; flex-wrap: wrap;
   }
   .post-date-badge {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--orange-dark);
-    background: #fff7e6;
-    padding: 0.25rem 0.6rem;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
+    display: inline-block; font-size: 0.78rem; font-weight: 700;
+    color: var(--orange-dark); background: #fff7e6;
+    padding: 0.25rem 0.6rem; border-radius: 999px; letter-spacing: 0.04em;
   }
   .post-author { font-weight: 600; color: var(--navy); }
-  .post-image {
-    margin: 2rem 0;
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
+  .post-image { margin: 2rem 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
   .post-image img { width: 100%; height: auto; display: block; }
-  .post-tags {
-    display: flex;
-    gap: 0.5rem;
-    flex-wrap: wrap;
-    margin-top: 1.5rem;
-  }
+  .post-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
   .tag {
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--navy);
-    text-decoration: none;
-    transition: all 0.15s ease;
+    background: var(--bg-soft); border: 1px solid var(--line);
+    padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 0.85rem;
+    font-weight: 600; color: var(--navy); text-decoration: none; transition: all 0.15s ease;
   }
-  .tag:hover {
-    background: var(--orange);
-    color: #1a1a1a;
-    border-color: var(--orange);
-  }
-  .post-content {
-    max-width: 760px;
-    margin: 0 auto;
-    font-size: 1.05rem;
-    line-height: 1.7;
-  }
-  .post-content h2 {
-    margin-top: 2.5rem;
-    margin-bottom: 1rem;
-    color: var(--navy);
-  }
-  .post-content h3 {
-    margin-top: 2rem;
-    margin-bottom: 0.8rem;
-    color: var(--navy-2);
-  }
+  .tag:hover { background: var(--orange); color: #1a1a1a; border-color: var(--orange); }
+  .post-content { max-width: 760px; margin: 0 auto; font-size: 1.05rem; line-height: 1.7; }
+  .post-content h2 { margin-top: 2.5rem; margin-bottom: 1rem; color: var(--navy); }
+  .post-content h3 { margin-top: 2rem; margin-bottom: 0.8rem; color: var(--navy-2); }
   .post-content p { margin-bottom: 1.2rem; }
-  .post-content ul,
-  .post-content ol {
-    margin-bottom: 1.2rem;
-    padding-left: 1.5rem;
-  }
+  .post-content ul, .post-content ol { margin-bottom: 1.2rem; padding-left: 1.5rem; }
   .post-content li { margin-bottom: 0.5rem; }
-  .post-content code {
-    background: var(--bg-soft);
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.9em;
-  }
-  .post-content pre {
-    background: var(--navy);
-    color: #e2e8f0;
-    padding: 1.2rem;
-    border-radius: var(--radius);
-    overflow-x: auto;
-    margin-bottom: 1.5rem;
-  }
+  .post-content code { background: var(--bg-soft); padding: 0.2rem 0.4rem; border-radius: 4px; font-size: 0.9em; }
+  .post-content pre { background: var(--navy); color: #e2e8f0; padding: 1.2rem; border-radius: var(--radius); overflow-x: auto; margin-bottom: 1.5rem; }
   .post-content pre code { background: none; padding: 0; }
-  .post-content blockquote {
-    border-left: 4px solid var(--orange);
-    padding-left: 1.2rem;
-    margin: 1.5rem 0;
-    font-style: italic;
-    color: var(--muted);
-  }
-  .post-content img {
-    max-width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    margin: 1.5rem 0;
-  }
+  .post-content blockquote { border-left: 4px solid var(--orange); padding-left: 1.2rem; margin: 1.5rem 0; font-style: italic; color: var(--muted); }
+  .post-content img { max-width: 100%; height: auto; border-radius: var(--radius); margin: 1.5rem 0; }
 </style>
