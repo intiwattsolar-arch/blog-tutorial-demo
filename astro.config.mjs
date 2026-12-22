@@ -1,10 +1,10 @@
 // @ts-check
-import { defineConfig } from "astro/config";
-
-import preact from "@astrojs/preact";
+import { defineConfig } from 'astro/config';
+import preact from '@astrojs/preact';
+import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://blog.intiwatt.com",
-  integrations: [preact()],
+  integrations: [preact(), sitemap()],
 });
